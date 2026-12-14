@@ -16,7 +16,7 @@ python3 scripts/smoke.py
 
 As in SojuFX, `start.sh` copies `.env` (or falls back to `.env.example`) into `.recipe`, forwards arguments unchanged except for protected routing flags, and hands off to upstream. Shell environment overrides still work for tuning, e.g. `CONTEXT=65536 DRY_RUN=1 ./start.sh`. `build.sh` accepts upstream `--rebuild` and `--rehash`.
 
-The test route is fixed at `127.0.0.1:8002/v1`, model `inkling-2-mini`. Defaults are one 32K slot, FP8 KV, stock weights, DFlash2 and vision, greedy sampling and thinking off. The expected serving footprint is not a verified coexistence budget: the wrapper requires at least 40 GiB MemAvailable and keeps the upstream memory check enabled. It never stops `ornith`; schedule a window if memory is tight. The recipe does not change Tailscale or Hermes routing.
+The test route is fixed at `127.0.0.1:8002/v1`, model `inkling-2-mini`. Defaults are two 256K slots, FP8 KV, stock weights, DFlash2 and vision, greedy sampling and thinking off. The expected serving footprint is not a verified coexistence budget: the wrapper requires at least 40 GiB MemAvailable and keeps the upstream memory check enabled. It never stops `ornith`; schedule a window if memory is tight. The recipe does not change Tailscale or Hermes routing.
 
 ## Tailnet access
 
